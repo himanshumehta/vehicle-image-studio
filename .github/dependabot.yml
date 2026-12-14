@@ -1,30 +1,55 @@
 version: 2
+# One monthly PR per ecosystem for minor/patch updates, and a separate one for
+# major updates so a breaking bump never holds back the routine ones.
 # cooldown: wait a week after a release before proposing it, so a compromised
 # or yanked version has time to be caught upstream.
 updates:
   - package-ecosystem: pip
     directory: /backend
     schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: npm
-    directory: /frontend
-    schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
     groups:
-      # Lint/test tooling moves together; keep it to one PR a week.
-      dev-tooling:
-        dependency-type: development
+      pip-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      pip-major:
+        patterns: ["*"]
+        update-types: [major]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
+    ignore:
+      # typescript-eslint (bundled by eslint-config-next) supports TypeScript
+      # <6.1 only and aborts lint on TS 7. Revisit when it supports TS 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      actions-major:
+        patterns: ["*"]
+        update-types: [major]

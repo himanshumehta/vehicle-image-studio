@@ -16,7 +16,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const ok = () => new Response(new Blob(["png"]), { status: 200 });
+// A string body: under jsdom, Node 22's Response cannot read a jsdom Blob.
+const ok = () => new Response("png", { status: 200 });
 const fail = (status: number, detail = "nope") =>
   new Response(JSON.stringify({ detail }), { status, headers: { "Content-Type": "application/json" } });
 

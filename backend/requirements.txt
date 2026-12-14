@@ -10,7 +10,7 @@ Pillow==13.0.0
 numpy>=2.3,<3
 opencv-python-headless>=5.0.0.93,<6
 rembg==2.0.86
-onnxruntime>=1.23.2,<2
+onnxruntime>=1.32.0,<2
 requests>=2.32,<3
 # Optional integrations (imported lazily, small)
 boto3>=1.35,<2       # STORAGE_BACKEND=s3
